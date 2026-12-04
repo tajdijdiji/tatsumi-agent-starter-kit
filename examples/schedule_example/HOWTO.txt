@@ -1,0 +1,29 @@
+定期実行の登録手順（毎日 07:00）
+
+0. まず手で1回動かす（ここで失敗するものは、自動でも必ず失敗します）
+   /bin/bash /Users/yourname/my-youtube/schedule/run_ideas-report.sh
+   echo $?            ← 0 なら成功
+   ls /Users/yourname/my-youtube/logs        ← ログが増えていれば成功
+
+1. Mac（おすすめ: launchd。スリープ中に時刻が来たら、起きたときに1回動きます）
+   cp /Users/yourname/my-youtube/schedule/com.tatsumi.ideas-report.plist ~/Library/LaunchAgents/
+   launchctl load ~/Library/LaunchAgents/com.tatsumi.ideas-report.plist
+   launchctl list | grep com.tatsumi.ideas-report        ← 出れば登録済み
+   止めるとき:
+   launchctl unload ~/Library/LaunchAgents/com.tatsumi.ideas-report.plist
+
+2. Mac / Linux（cron）
+   crontab -e で開き、/Users/yourname/my-youtube/schedule/crontab.txt の1行を末尾に貼って保存
+   止めるとき: crontab -e でその行を消す
+   ※ cron はパソコンが眠っている時刻の分は動きません
+
+3. Windows
+   windows_schtasks.txt を読んで、タスク スケジューラに登録
+   止めるとき: schtasks /Delete /TN "com.tatsumi.ideas-report"
+
+注意
+- 段階2（claude -p）の前に、作業フォルダで一度 claude を起動して「信頼する」を選んでおく
+- パソコンを閉じる（スリープ）と動きません。画面を暗くするだけなら大丈夫です
+- claude -p の定期実行は、Claude の利用枠を毎回使います。まずは1日1回から
+- 「はい／いいえ」の確認には誰も答えられないので、許す道具は最小限にしています（--permission-mode dontAsk）
+- --dangerously-skip-permissions は定期実行に使わないでください

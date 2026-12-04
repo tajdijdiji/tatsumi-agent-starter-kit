@@ -1,0 +1,1 @@
+0 7 * * * /bin/bash /Users/yourname/my-youtube/schedule/run_ideas-report.sh

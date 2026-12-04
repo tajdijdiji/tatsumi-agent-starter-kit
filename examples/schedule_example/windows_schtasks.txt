@@ -1,0 +1,2 @@
+REM Windows では run_*.sh の中身を .bat に書き直してから登録します（Git Bash があれば bash でも可）
+schtasks /Create /SC DAILY /TN "com.tatsumi.ideas-report" /TR "<あなたの .bat の絶対パス>" /ST 07:00

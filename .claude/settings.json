@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls *)",
+      "Bash(python3 scripts/doctor.py*)",
+      "Bash(python3 scripts/course.py *)",
+      "Bash(python3 scripts/lint_kit.py*)",
+      "Bash(python3 scripts/ideas.py *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.ssh/**)",
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(git push *)",
+      "Bash(launchctl load *)",
+      "Bash(crontab *)"
+    ]
+  }
+}
